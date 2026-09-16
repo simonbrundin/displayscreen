@@ -50,7 +50,7 @@ export default defineNuxtConfig({
 		// Default: 30s * 10 = 5 min
 		"/**": {
 			headers: {
-				"Cache-Control": `max-age=${Math.round((Number(process.env.NUXT_PUBLIC_SLIDE_INTERVAL) || 30000) / 1000 * (Number(process.env.NUXT_PUBLIC_IMAGES_BEFORE_REFRESH) || 10))}, must-revalidate`,
+				"Cache-Control": `max-age=${Math.round(((Number(process.env.NUXT_PUBLIC_SLIDE_INTERVAL) || 30000) / 1000) * (Number(process.env.NUXT_PUBLIC_IMAGES_BEFORE_REFRESH) || 10))}, must-revalidate`,
 			},
 		},
 		// Cache API responses
