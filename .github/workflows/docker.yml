@@ -13,7 +13,8 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/${{ github.repository }}
+  # Paketet heter spc-displayscreen (repot heter displayscreen).
+  IMAGE: ghcr.io/simonbrundin/spc-displayscreen
 
 jobs:
   bygg:
