@@ -38,7 +38,9 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN kan inte pusha till spc-displayscreen eftersom
+          # paketet inte är länkat till repot - därför en PAT (write:packages).
+          password: ${{ secrets.GHCR_TOKEN }}
 
       - name: Tagga
         id: meta
