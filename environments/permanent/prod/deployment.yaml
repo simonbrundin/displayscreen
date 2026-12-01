@@ -20,6 +20,11 @@ spec:
         - name: displayscreen
           image: ghcr.io/simonbrundin/displayscreen:v1.0.8
           imagePullPolicy: Always
+          securityContext:
+            # Bilden kör som användaren nuxtjs (uid 1001).
+            runAsNonRoot: true
+            runAsUser: 1001
+            allowPrivilegeEscalation: false
           ports:
             - name: http
               containerPort: 3000
