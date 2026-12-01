@@ -13,8 +13,10 @@ on:
   workflow_dispatch:
 
 env:
-  # Paketet heter spc-displayscreen (repot heter displayscreen).
-  IMAGE: ghcr.io/simonbrundin/spc-displayscreen
+  # Paketet ska heta samma sak som repot, då skapar GITHUB_TOKEN det
+  # automatiskt och binder det till repot - annars kan GITHUB_TOKEN inte
+  # pusha till paketet ("denied: permission_denied: write_package").
+  IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
   bygg:
@@ -38,9 +40,8 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          # GITHUB_TOKEN kan inte pusha till spc-displayscreen eftersom
-          # paketet inte är länkat till repot - därför en PAT (write:packages).
-          password: ${{ secrets.GHCR_TOKEN }}
+          # GITHUB_TOKEN räcker: paketet är bundet till repot.
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Tagga
         id: meta
